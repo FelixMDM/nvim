@@ -10,11 +10,19 @@ vim.opt.expandtab = true
 
 vim.opt.smartindent = true
 
-vim.opt.wrap = true
-vim.opt.linebreak = true              -- wrap at word boundaries, not mid-word
-vim.opt.breakindent = true            -- wrapped lines keep the original indent
-vim.opt.breakindentopt = "shift:2"    -- ...plus a small hang so they read as continuations
-vim.opt.showbreak = "↳ "
+vim.opt.wrap = false
+
+-- Re-enable wrap for prose filetypes where horizontal scrolling is annoying.
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "markdown", "gitcommit", "text" },
+    callback = function()
+        vim.opt_local.wrap = true
+        vim.opt_local.linebreak = true
+        vim.opt_local.breakindent = true
+        vim.opt_local.breakindentopt = "shift:2"
+        vim.opt_local.showbreak = "↳ "
+    end,
+})
 
 vim.opt.swapfile = false
 vim.opt.backup = false
