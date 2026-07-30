@@ -24,6 +24,12 @@ return {
         vim.keymap.set('n', '<leader>ps', function()
             builtin.grep_string({ search = vim.fn.input("Grep > ") })
         end)
+        vim.keymap.set('n', '<leader>pS', function()
+            builtin.grep_string({
+                search = vim.fn.input("Literal grep > "),
+                additional_args = function() return { "--fixed-strings" } end,
+            })
+        end)
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
     end
 }
