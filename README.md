@@ -1,18 +1,75 @@
-### ThePrimeagen's init.lua
-Prerequisite: install [ripgrep](https://github.com/BurntSushi/ripgrep).
+# nvim
 
-[The full video of me setting up this repo](https://www.youtube.com/watch?v=w7i4amO_zaE)
+My Neovim config. Based on [ThePrimeagen's init.lua](https://github.com/ThePrimeagen/init.lua).
 
-For anyone that is interested in my vimrc, i will have a commit log below
-documenting each one of my commits (easy to C-f the change you want to know
-about though i would just suggest `git log -S`).
+Plugin management is [lazy.nvim](https://github.com/folke/lazy.nvim), which
+bootstraps itself on first launch. LSP servers and debug adapters are installed
+by [mason](https://github.com/williamboman/mason.nvim), also automatically.
 
-### Change Log
-* [33eee9ad](https://github.com/ThePrimeagen/init.lua/commit/33eee9ad0c035a92137d99dae06a2396be4c892e) initial commits
-* [cb210006](https://github.com/ThePrimeagen/init.lua/commit/cb210006356b4b613b71c345cb2b02eefa961fc0) netrw, autogroups for yank highlighting, and auto remove whitespace
-* [c8c0bf4a](https://github.com/ThePrimeagen/init.lua/commit/c8c0bf4aeacd0bd77136d9c5ee490680515a106b) zenmode.  i really like this plugin
-* [81c770d2](https://github.com/ThePrimeagen/init.lua/commit/81c770d2d2e32e59916b39c7f5babbc8560f7a82) copilot testing
-* [4a96e645](https://github.com/ThePrimeagen/init.lua/commit/4a96e6457b0a0241ca7361ce62177aa6b9a33a38) fugitive mappings for push and pull
-* [a3bad06a](https://github.com/ThePrimeagen/init.lua/commit/a3bad06a4681c322538d609aa1c0bd18880f77c6) disabled eslint.  driving me crazy
+## Install
 
+```sh
+git clone https://github.com/FelixMDM/nvim ~/.config/nvim
+nvim
+```
 
+First launch clones every plugin and installs the LSP servers. Let it finish,
+then quit and reopen.
+
+To try it without clobbering an existing config:
+
+```sh
+git clone https://github.com/FelixMDM/nvim ~/.config/felix-nvim
+NVIM_APPNAME=felix-nvim nvim
+```
+
+## Requirements
+
+- Neovim >= 0.10 (developed on 0.11.3)
+- `git`, `make`, and a C compiler — treesitter parsers and `luasnip`'s
+  `jsregexp` are compiled locally
+- [ripgrep](https://github.com/BurntSushi/ripgrep) — telescope grep
+- [deno](https://deno.com) — build step for `peek.nvim` (markdown preview).
+  Skip it and only that plugin fails.
+- A [Nerd Font](https://www.nerdfonts.com/) for icons
+
+macOS:
+
+```sh
+brew install neovim ripgrep deno
+```
+
+Language toolchains are only needed for the languages you actually use — `go`
+for `gopls`/`delve`, `rustup` for `rust-analyzer`, `node` for
+`tailwindcss-language-server` and `prettier`.
+
+Formatters used by [conform](https://github.com/stevearc/conform.nvim) are
+expected on `$PATH`: `stylua` (lua), `gofmt` (go), `prettier` (js/ts),
+`mix` (elixir).
+
+## Keeping machines in sync
+
+`lazy-lock.json` pins every plugin to an exact commit and is committed. On the
+second machine, `:Lazy restore` installs exactly those versions.
+
+After updating plugins with `:Lazy sync`, commit the resulting lockfile change
+so the other machine can pick it up.
+
+## Layout
+
+```
+init.lua                      entry point, requires lua/theprimeagen
+lua/theprimeagen/
+  init.lua                    autocmds, LSP keymaps, colorscheme switching
+  set.lua                     vim options
+  remap.lua                   global keymaps
+  lazy_init.lua               lazy.nvim bootstrap
+  lazy/                       one file per plugin spec
+    local.lua                 local/in-development plugins (machine-specific)
+```
+
+Leader is `<space>`.
+
+`lua/theprimeagen/lazy/local.lua` points at plugins checked out under
+`~/personal`. It's commented out by default — that's the file to edit for
+machine-specific paths.
