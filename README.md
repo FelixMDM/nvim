@@ -128,6 +128,29 @@ and cellular-automaton for when the code is beyond saving.
 Undo history is persisted to `~/.vim/undodir` (created on startup if missing),
 and swap/backup files are off.
 
+## Wrapping and resizing
+
+Long lines wrap rather than scrolling off-screen. `linebreak` keeps the break on
+word boundaries, `breakindent` + `breakindentopt=shift:2` keep wrapped segments
+aligned under the original indent with a small hang, and `showbreak` marks them
+with `↳`. To go back to horizontal scrolling, set `vim.opt.wrap = false` in
+`set.lua` — the rest are inert when wrap is off.
+
+A `VimResized` autocmd runs `tabdo wincmd =` so splits re-balance when the tmux
+pane or terminal changes size. Neovim resizes itself on `SIGWINCH` regardless,
+but it preserves the old split proportions, which is what reads as the editor
+lagging behind the window.
+
+If Neovim still doesn't fill a resized tmux window, the cause is usually tmux
+rather than Neovim: by default a tmux window is clamped to the smallest client
+attached to the *session*, even if that client isn't looking at the window.
+
+```tmux
+setw -g aggressive-resize on
+```
+
+That sizes each window to the smallest client actually viewing it.
+
 ## Keybinds
 
 Leader is `<space>`. `<leader>` below means space.
@@ -148,6 +171,7 @@ Leader is `<space>`. `<leader>` below means space.
 
 | Key | Action |
 | --- | --- |
+| `j` / `k` | Move by *screen* line, so wrapped lines step through. A count (`5j`) moves by real lines as usual |
 | `J` (visual) | Move selection down |
 | `K` (visual) | Move selection up |
 | `J` (normal) | Join line, keeping cursor in place |

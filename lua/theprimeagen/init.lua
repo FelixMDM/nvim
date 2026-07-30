@@ -46,6 +46,19 @@ autocmd({"BufWritePre"}, {
     command = [[%s/\s\+$//e]],
 })
 
+-- Re-balance splits when the tmux pane / terminal changes size. Neovim resizes
+-- itself on SIGWINCH but keeps the old split proportions, which is what makes
+-- windows look like they lag behind the resize.
+autocmd('VimResized', {
+    group = ThePrimeagenGroup,
+    pattern = '*',
+    callback = function()
+        local current = vim.api.nvim_get_current_tabpage()
+        vim.cmd('tabdo wincmd =')
+        vim.api.nvim_set_current_tabpage(current)
+    end,
+})
+
 autocmd('BufEnter', {
     group = ThePrimeagenGroup,
     callback = function()
