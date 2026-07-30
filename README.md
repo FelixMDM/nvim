@@ -284,6 +284,13 @@ Normal mode, insert an error block below the cursor.
 here the opening bracket goes *forward* and the closing bracket goes *back*.
 Listed above as they actually behave.
 
+The diagnostic pair is bound globally in `remap.lua`, deliberately. Neovim 0.11
+ships its own `]d`/`[d`, so binding these on `LspAttach` (buffer-locally) meant
+they only won in buffers with a language server attached — anywhere else the
+built-in took over and the direction silently flipped. Binding globally keeps
+one direction everywhere. Same reasoning applies if you ever add `]q`/`[q` or
+other pairs Neovim now defines by default.
+
 
 `<leader>t` is a prefix for tests (`tr`, `tv`, `ts`, `td`, `to`, `ta`, `tt`,
 `tf`) but is *also* bound on its own to `:Git push -u origin ` inside fugitive

@@ -46,6 +46,12 @@ vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 
+-- Global, not on LspAttach: nvim ships its own ]d/[d, so binding these
+-- buffer-locally meant the direction flipped in buffers without a server.
+-- Keeping the bracket-forward direction, just consistent everywhere.
+vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = 1, float = true }) end)
+vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = -1, float = true }) end)
+
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
