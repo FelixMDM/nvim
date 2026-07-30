@@ -141,15 +141,23 @@ pane or terminal changes size. Neovim resizes itself on `SIGWINCH` regardless,
 but it preserves the old split proportions, which is what reads as the editor
 lagging behind the window.
 
-If Neovim still doesn't fill a resized tmux window, the cause is usually tmux
-rather than Neovim: by default a tmux window is clamped to the smallest client
-attached to the *session*, even if that client isn't looking at the window.
+If Neovim still doesn't fill a resized tmux window, check `window-size` before
+reaching for `aggressive-resize`:
 
-```tmux
-setw -g aggressive-resize on
+```sh
+tmux show-options -g window-size
 ```
 
-That sizes each window to the smallest client actually viewing it.
+On tmux >= 2.9 this defaults to `latest`, meaning the window is sized to
+whichever client had the most recent activity — which is generally the right
+behaviour and needs no configuration. `aggressive-resize` only has any effect
+when `window-size` is `smallest` or `largest`; under `latest` it is a no-op.
+
+The stale-size problem it exists to solve only appears under `smallest`, where
+a window is clamped by every client attached to the session, including one
+that is sitting on a different window. If you deliberately switch to that mode,
+then `setw -g aggressive-resize on` narrows the clamp to clients actually
+viewing the window.
 
 ## Keybinds
 
