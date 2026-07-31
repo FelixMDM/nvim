@@ -6,12 +6,6 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
 vim.api.nvim_set_keymap("n", "<leader>tf", "<Plug>PlenaryTestFile", { noremap = false, silent = false })
 
--- With wrap on, plain j/k skip a whole wrapped chunk. Move by screen line
--- instead -- but only for a bare j/k, so 5j still jumps 5 real lines and
--- stays correct for relative-number style motions.
-vim.keymap.set({ "n", "v" }, "j", function() return vim.v.count == 0 and "gj" or "j" end, { expr = true })
-vim.keymap.set({ "n", "v" }, "k", function() return vim.v.count == 0 and "gk" or "k" end, { expr = true })
-
 vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")

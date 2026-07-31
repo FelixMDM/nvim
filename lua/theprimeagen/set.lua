@@ -10,10 +10,14 @@ vim.opt.expandtab = true
 
 vim.opt.smartindent = true
 
-vim.opt.wrap = true
-vim.opt.linebreak = true              -- wrap at word boundaries, not mid-word
-vim.opt.breakindent = true            -- wrapped lines keep the original indent
-vim.opt.breakindentopt = "shift:2"    -- ...plus a small hang so they read as continuations
+vim.opt.wrap = false
+
+-- Inert while wrap is off. Flip wrap back on and these make it readable:
+-- break on word boundaries, keep wrapped segments under the original indent
+-- with a small hang, and mark them.
+vim.opt.linebreak = true
+vim.opt.breakindent = true
+vim.opt.breakindentopt = "shift:2"
 vim.opt.showbreak = "↳ "
 
 vim.opt.swapfile = false

@@ -130,11 +130,14 @@ and swap/backup files are off.
 
 ## Wrapping and resizing
 
-Long lines wrap rather than scrolling off-screen. `linebreak` keeps the break on
-word boundaries, `breakindent` + `breakindentopt=shift:2` keep wrapped segments
-aligned under the original indent with a small hang, and `showbreak` marks them
-with `↳`. To go back to horizontal scrolling, set `vim.opt.wrap = false` in
-`set.lua` — the rest are inert when wrap is off.
+Wrap is **off** — long lines scroll off-screen rather than wrapping.
+
+`linebreak`, `breakindent`, `breakindentopt=shift:2` and `showbreak` are still
+set in `set.lua` but do nothing while wrap is off. Flip `vim.opt.wrap = true`
+and they take over: breaks land on word boundaries, wrapped segments stay
+aligned under the original indent with a small hang, and `↳` marks them. If you
+do turn wrap on, consider mapping bare `j`/`k` to `gj`/`gk` so the cursor steps
+through a wrapped line instead of jumping the whole thing.
 
 A `VimResized` autocmd runs `tabdo wincmd =` so splits re-balance when the tmux
 pane or terminal changes size. Neovim resizes itself on `SIGWINCH` regardless,
@@ -179,7 +182,6 @@ Leader is `<space>`. `<leader>` below means space.
 
 | Key | Action |
 | --- | --- |
-| `j` / `k` | Move by *screen* line, so wrapped lines step through. A count (`5j`) moves by real lines as usual |
 | `J` (visual) | Move selection down |
 | `K` (visual) | Move selection up |
 | `J` (normal) | Join line, keeping cursor in place |

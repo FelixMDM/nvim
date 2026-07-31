@@ -10,7 +10,7 @@ return {
                 },
             }
             require("zen-mode").toggle()
-            vim.wo.wrap = true
+            vim.wo.wrap = false
             vim.wo.number = true
             vim.wo.rnu = true
             ColorMyPencils()
@@ -25,7 +25,7 @@ return {
                 },
             }
             require("zen-mode").toggle()
-            vim.wo.wrap = true
+            vim.wo.wrap = false
             vim.wo.number = false
             vim.wo.rnu = false
             vim.opt.colorcolumn = "0"
