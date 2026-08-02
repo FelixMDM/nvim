@@ -29,6 +29,18 @@ return {
                         return true
                     end
 
+                    -- Neovim 0.11.3 core bug: the markdown_inline highlighter
+                    -- computes an out-of-range end_col when a line carries two
+                    -- or more *different* inline constructs (code + bold, code
+                    -- + link, bold + link), and editing such a line -- dd, for
+                    -- one -- throws from the decoration provider on every
+                    -- redraw. Reproduces under `nvim --clean`, so it is not
+                    -- this config. Vim's regex syntax still highlights
+                    -- markdown. Drop this once Neovim is upgraded.
+                    if lang == "markdown" or lang == "markdown_inline" then
+                        return true
+                    end
+
                     local max_filesize = 100 * 1024 -- 100 KB
                     local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
                     if ok and stats and stats.size > max_filesize then
